@@ -27,6 +27,8 @@ body {
     border-radius: 1px;
     border-color: antiquewhite;
     text-align: center;
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 /* Button Types */
@@ -44,6 +46,15 @@ body {
 #item{
     background-color: red;
     color: #FFF;
+}
+#bundle{
+    background-color: red;
+    color: #FFF;
+}
+#side{
+    background-color: red;
+    color: #FFF;
+
 }
 
 #sizeModifier{
