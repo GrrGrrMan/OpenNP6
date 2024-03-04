@@ -81,3 +81,11 @@ body {
     background-color: lightgray;
     color: black;
 }
+#successText{
+    color: greenyellow;
+    background-color: #969696;
+}
+#infoPanel{
+    background-color: rgb(221, 221, 221);
+    color: black;
+}
