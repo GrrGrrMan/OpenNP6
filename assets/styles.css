@@ -17,6 +17,15 @@ body {
 }
 
 
+button {
+    background-color: transparent;
+    background-repeat: no-repeat;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    outline: none;
+}
+
 .site-navigation ul,
 .site-navigation li {
     margin: 0;

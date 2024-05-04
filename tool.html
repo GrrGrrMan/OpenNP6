@@ -34,7 +34,7 @@
                     <td id="infoPanel"><p title="This area normally shows logged in user information, as well as the date, time, and other diagnostic tools. It is very difficult to emulate apparently."><b>NOTE</b></p></td>
                     <td id="infoPanel"><span id="date">1st Jan 1970</span></td>
                     <td id="infoPanel"><span id="time">09:41:00</span></td>
-                    <td id="infoPanel"><span id="itemNum">0</span></td>
+                    <td id="infoPanel"><button id="itemNum" onclick="clearNum()"></span></td>
                     <td></td>
                 </tr>
                 <tr>
@@ -50,16 +50,16 @@
                     <td><img width="80px" height="80px" onclick="changeImage(this)" src="resources/POS_Images/BLK_MGR.png" title="Opens the manager menu. Disabled in this software"></td>
                 </tr>
                 <tr>
-                    <td><img width="80px" height="80px" value="0" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/00.png"></td>
-                    <td><img width="80px" height="80px" value="1" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/01.png"></td>
-                    <td><img width="80px" height="80px" value="2" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/02.png"></td>
-                    <td><img width="80px" height="80px" value="3" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/03.png"></td>
-                    <td><img width="80px" height="80px" value="4" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/04.png"></td>
-                    <td><img width="80px" height="80px" value="5" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/05.png"></td>
-                    <td><img width="80px" height="80px" value="6" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/06.png"></td>
-                    <td><img width="80px" height="80px" value="7" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/07.png"></td>
-                    <td><img width="80px" height="80px" value="8" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/08.png"></td>
-                    <td><img width="80px" height="80px" value="9" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/09.png"></td>
+                    <td><img width="80px" height="80px" name="0" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/00.png"></td>
+                    <td><img width="80px" height="80px" name="1" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/01.png"></td>
+                    <td><img width="80px" height="80px" name="2" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/02.png"></td>
+                    <td><img width="80px" height="80px" name="3" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/03.png"></td>
+                    <td><img width="80px" height="80px" name="4" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/04.png"></td>
+                    <td><img width="80px" height="80px" name="5" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/05.png"></td>
+                    <td><img width="80px" height="80px" name="6" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/06.png"></td>
+                    <td><img width="80px" height="80px" name="7" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/07.png"></td>
+                    <td><img width="80px" height="80px" name="8" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/08.png"></td>
+                    <td><img width="80px" height="80px" name="9" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/09.png"></td>
                 </tr>
                 <tr>
                     <td><h1>Lunch</h1></td>
