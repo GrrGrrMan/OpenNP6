@@ -19,7 +19,11 @@
     Here we go...
 -->
 <body>
-    <div class="leftColumn"></div>
+    <div class="leftColumn">
+        <div class="orderSpace">
+            <p id="itemSpace"></p>
+        </div>
+    </div>
     <div class="workSpace">
         Tip: Hover over any button or "<b>NOTE</b>" text to see more information.
         <table>
@@ -74,7 +78,7 @@
                     <td><img width="80px" height="80px" src="resources/POS_Images/Modifiers_VoidLine.png" title="Void the selected line." onclick="voidLine()"></td>
                 </tr>
                 <tr>
-                    <td id="item" name="Hamburger">Hamburger</td>
+                    <td id="item" name="Hamburger"><button name="Hamburger" onclick="addItemToOrder(this)">Hamburger</button></td>
                     <td id="item" name="Cheeseburger">CHEESE BURGER</td>
                     <td id="item" name="Dbl Cheeseburger">DOUBLE CHEESE</td>
                     <td id="item">TRIPLE CHEESE</td>

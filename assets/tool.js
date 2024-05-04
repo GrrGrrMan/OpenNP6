@@ -1,5 +1,8 @@
 //Main JavaScript file for the tool
 
+// The order (yes the whole order)
+const runningOrder = [];
+
 //Global variables
 var nummodifier = ""; //selection amount
 var sizemodifier = "def" //selection size
@@ -32,4 +35,23 @@ function voidLine() {
         NPalert("You shouldn't see this message. If you do, please report it to the developer.")
     }
     clearNum();
+}
+
+//adding items to the order
+function addItemToOrder(element) {
+    if (nummodifier == "") {
+        runningOrder.push(element.name)
+    } else {
+        for (var i=0; i < nummodifier; ++i) {
+            runningOrder.push(element.name)
+        }
+    }
+    console.info("Added " + nummodifier + " " + element.name + " to the order.")
+    updateOrder();
+
+}
+
+function updateOrder() {
+    document.getElementById("itemSpace").innerHTML = runningOrder.join(", \n");
+    console.info("Updated order display.")
 }
