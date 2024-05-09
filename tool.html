@@ -40,6 +40,9 @@
                     <td id="infoPanel"><span id="time">09:41:00</span></td>
                     <td id="infoPanel"><button id="itemNum" onclick="clearNum()"></span></td>
                     <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><b>Testing Buttons:</b></td>
                 </tr>
                 <tr>
                     <td></td>
@@ -51,7 +54,9 @@
                     <td></td>
                     <td></td>
                     <td></td>
-                    <td><img width="80px" height="80px" onclick="changeImage(this)" src="resources/POS_Images/BLK_MGR.png" title="Opens the manager menu. Disabled in this software"></td>
+                    <td><img width="80px" height="80px" onclick="changeImage(this)" src="resources/POS_Images/BLK_MGR.png" title="Opens the manager menu. Disabled in this software"></td><td></td>
+                    <td></td>
+                    <td id="optionFunction"><button onclick="wipeOrder()">TEST_Wipe Order</button></td>
                 </tr>
                 <tr>
                     <td><img width="80px" height="80px" name="0" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/00.png"></td>
@@ -64,6 +69,9 @@
                     <td><img width="80px" height="80px" name="7" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/07.png"></td>
                     <td><img width="80px" height="80px" name="8" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/08.png"></td>
                     <td><img width="80px" height="80px" name="9" onclick="changeImage(this);addNum(this)" src="resources/POS_Images/09.png"></td>
+                    <td></td>
+                    <td></td>
+                    <td id="optionFunction"><button onclick="clearNum()">TEST_Clear Num</button></td>
                 </tr>
                 <tr>
                     <td><h1>Lunch</h1></td>
@@ -76,6 +84,9 @@
                     <td id="menu">Condiments Menu</td>
                     <td id="menu">Local Store Menu</td>
                     <td><img width="80px" height="80px" src="resources/POS_Images/Modifiers_VoidLine.png" title="Void the selected line." onclick="voidLine()"></td>
+                    <td></td>
+                    <td></td>
+                    <td id="optionFunction"><button onclick="window.location.reload()">TEST_Restart App</button></td>
                 </tr>
                 <tr>
                     <td id="item" name="Hamburger"><button name="Hamburger" onclick="addItemToOrder(this)">Hamburger</button></td>

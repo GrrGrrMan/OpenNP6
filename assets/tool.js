@@ -48,6 +48,7 @@ function addItemToOrder(element) {
     }
     console.info("Added " + nummodifier + " " + element.name + " to the order.")
     updateOrder();
+    clearNum();
 
 }
 
@@ -66,4 +67,12 @@ function updateOrder() {
 
     document.getElementById("itemSpace").innerHTML = orderDisplay.join("<br>");
     console.info("Updated order display.");
+}
+
+// Test Function: Wipe Order
+function wipeOrder() {
+    runningOrder.length = 0;
+    console.info("Wiped order.");
+    updateOrder();
+    clearNum();
 }
