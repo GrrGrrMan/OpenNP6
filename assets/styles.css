@@ -57,7 +57,11 @@ button {
     table-layout: fixed;
     background-image: url('../resources/POS_Images/BckGround01.png');
 }
-
+table {
+    border-collapse: separate;
+    border-spacing: 5px;
+    table-layout: fixed;
+}
 .workSpace td {
     width: 80px;
     height: 80px;
