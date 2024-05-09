@@ -52,6 +52,18 @@ function addItemToOrder(element) {
 }
 
 function updateOrder() {
-    document.getElementById("itemSpace").innerHTML = runningOrder.join(", \n");
-    console.info("Updated order display.")
+    var orderSummary = {};
+    runningOrder.forEach(function(item) {
+        orderSummary[item] = (orderSummary[item] || 0) + 1;
+    });
+
+    var orderDisplay = [];
+    for (var item in orderSummary) {
+        if (orderSummary.hasOwnProperty(item)) {
+            orderDisplay.push(orderSummary[item] + " " + item);
+        }
+    }
+
+    document.getElementById("itemSpace").innerHTML = orderDisplay.join("<br>");
+    console.info("Updated order display.");
 }
