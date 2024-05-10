@@ -3,6 +3,9 @@
 body {
     font-family: 'Roboto', sans-serif;
 }
+.tool {
+    background-image: url('../resources/POS_Images/BckGround01.png');
+}
 .site-header {
     border-bottom: 1px solid #ccc;
     padding: .5em 1em;
@@ -56,6 +59,7 @@ button {
     float: left;
     table-layout: fixed;
     background-image: url('../resources/POS_Images/BckGround01.png');
+    background-size: cover;
 }
 table {
     border-collapse: separate;

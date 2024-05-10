@@ -18,7 +18,7 @@
 <!--
     Here we go...
 -->
-<body>
+<body class="tool">
     <div class="leftColumn">
         <div class="orderSpace">
             <p id="itemSpace"></p>
@@ -30,18 +30,20 @@
         Tip: Hover over any button or "<b>NOTE</b>" text to see more information.
         <table>
             <tbody>
-                <!-- Table rows -->
-                <tr>
-                    <td id="successText">USER  LOGGED <img src="resources/POS_Images/checkmark.png" width="25px"></td>
-                    <td id="infoPanel" title="POS 1 represents the POS number for the machine you're using"><b>POS 1</b></td>
-                    <td id="infoPanel" title="Current order time. Should be under 30s"><span id="orderTimer">0</span>s</td>
-                    <td id="infoPanel" title="This is the name of the logged in user."><b>CJS.NZ</b></td>
-                    <td id="infoPanel" title="This represents the type of register you're using: FC, DT(OT), DT(CS), CF, MC, TR, CAFE, CSO">FC</td>
-                    <td id="infoPanel"><p title="This area normally shows logged in user information, as well as the date, time, and other diagnostic tools. It is very difficult to emulate apparently."><b>NOTE</b></p></td>
-                    <td id="infoPanel"><span id="date">1st Jan 1970</span></td>
-                    <td id="infoPanel"><span id="time">09:41:00</span></td>
-                    <td id="infoPanel"><button id="itemNum" onclick="clearNum()"></span></td>
-                    <td></td>
+                <!-- Table rows --><tr>
+                    <td id="infoPanel" colspan="10">
+                        <span id="successText">USER LOGGED <img src="resources/POS_Images/checkmark.png" width="25px"></span>
+                        <span id="infoPanel" title="POS 1 represents the POS number for the machine you're using"><b>POS 1</b></span>
+                        <span id="infoPanel" title="Current order time. Should be under 30s"><span id="orderTimer">0</span>s</span>
+                        <span id="infoPanel" title="This is the name of the logged in user."><b>CJS.NZ</b></span>
+                        <span id="infoPanel" title="This represents the type of register you're using: FC, DT(OT), DT(CS), CF, MC, TR, CAFE, CSO">
+                            FC</span>
+                        <span id="infoPanel">
+                        </span>
+                        <span id="infoPanel">1st Jan 1970</span></span>
+                        <span id="infoPanel">09:41:00</span></span>
+                        <span id="infoPanel"><button id="itemNum" onclick="clearNum()"></span></span>
+                    </td>
                     <td></td>
                     <td></td>
                     <td><b>Testing Buttons:</b></td>
