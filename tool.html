@@ -22,6 +22,8 @@
     <div class="leftColumn">
         <div class="orderSpace">
             <p id="itemSpace"></p>
+            <p id="priceSpace"></p>
+            <p id="totalSpace"></p>
         </div>
     </div>
     <div class="workSpace">
@@ -89,9 +91,9 @@
                     <td id="optionFunction"><button onclick="window.location.reload()">TEST_Restart App</button></td>
                 </tr>
                 <tr>
-                    <td id="item" name="Hamburger"><button name="Hamburger" onclick="addItemToOrder(this)">Hamburger</button></td>
-                    <td id="item" name="Cheeseburger"><button name="Cheeseburger" onclick="addItemToOrder(this)">CHEESE BURGER</button></td>
-                    <td id="item" name="Dbl Cheeseburger"><button name="DOUBLE CHEESE" onclick="addItemToOrder(this)">DOUBLE CHEESE</button></td>
+                    <td id="item"><button name="Hamburger" value=3 onclick="addItemToOrder(this)">Hamburger</button></td>
+                    <td id="item"><button name="Cheeseburger" value=4.50 onclick="addItemToOrder(this)">CHEESE BURGER</button></td>
+                    <td id="item"><button name="DOUBLE CHEESE" value=5.50 onclick="addItemToOrder(this)">DOUBLE CHEESE</button></td>
                     <td id="item">TRIPLE CHEESE</td>
                     <td></td>
                     <td id="bundle">Cheese Snack Meal</td>

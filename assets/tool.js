@@ -7,7 +7,23 @@ const runningOrder = [];
 var nummodifier = ""; //selection amount
 var sizemodifier = "def" //selection size
 var lineSelection = "none"
+var orderTotal = 0;
+var itemsInOrder = 0;
 
+
+//Order Stopwatch
+function startClock() {
+    if (itemsInOrder === 0) {
+        var time = 0;
+        var clock = setInterval(function() {
+            time++;
+            document.getElementById("orderTimer").innerHTML = time;
+            if (time >= 999) {
+                clearInterval(clock);
+            }
+        }, 1000);
+    }
+}
 
 //Alerts
 function NPalert(errorText) {
@@ -27,6 +43,12 @@ function clearNum() {
     document.getElementById("itemNum").innerHTML = nummodifier;
 }
 
+function clearTotal() {
+    orderTotal = 0;
+    console.info("Wiped total.");
+    document.getElementById("totalSpace").innerHTML = "";
+}
+
 // voidline
 function voidLine() {
     if (lineSelection == "none") {
@@ -39,17 +61,35 @@ function voidLine() {
 
 //adding items to the order
 function addItemToOrder(element) {
+    startClock();
     if (nummodifier == "") {
         runningOrder.push(element.name)
+        itemsInOrder++;
+        console.info("Function addItemToOrder() is sending the element.value and triggering calculateAndUpdateTotal | " + element.value + " | element.value is a " + typeof element.value);
+        calculateAndUpdateTotal(element.value);
     } else {
         for (var i=0; i < nummodifier; ++i) {
             runningOrder.push(element.name)
+            itemsInOrder++;
+            console.info("Function addItemToOrder() is sending the element.value and triggering calculateAndUpdateTotal | " + element.value + " | element.value is a " + typeof element.value);
+            calculateAndUpdateTotal(element.value);
         }
     }
     console.info("Added " + nummodifier + " " + element.name + " to the order.")
+    console.info("Order now contains " + itemsInOrder + " items.")
     updateOrder();
     clearNum();
 
+}
+
+function calculateAndUpdateTotal(priceRecieved) {
+    priceRecieved = parseFloat(priceRecieved);
+    console.info("Price recieved as a " + typeof priceRecieved + " with value: " + priceRecieved)
+    console.info("Calculating total with price: " + priceRecieved);
+    orderTotal = orderTotal + priceRecieved;
+    console.info("New total: " + orderTotal);
+    document.getElementById("totalSpace").innerHTML = "       <b title=\"Normally this would only display after order has been totalled.\">Total Out</b>  $" + orderTotal.toFixed(2) + "<br><b>   *** END OF ORDER ***</b>";
+    console.info("Updated total display.");
 }
 
 function updateOrder() {
@@ -75,4 +115,5 @@ function wipeOrder() {
     console.info("Wiped order.");
     updateOrder();
     clearNum();
+    clearTotal();
 }
