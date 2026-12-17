@@ -9,13 +9,34 @@
 }
 
 .workspace-tip {
-    font-size: 13px;
+    font-size: 12px;
     margin-bottom: 4px;
     color: #111;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    max-width: 1100px;
+    gap: 10px;
+    max-width: 850px;
+}
+
+.test-toolbar {
+    display: inline-flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.test-pill {
+    background-color: lightgray;
+    color: #000;
+    border: 1px solid #888;
+    border-radius: 3px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.test-pill:hover {
+    background-color: #c4c4c4;
 }
 
 .status-banner {
@@ -32,13 +53,13 @@
 }
 
 .pos-grid td {
-    width: 80px;
-    height: 80px;
+    width: clamp(66px, 7.6vh, 78px);
+    height: clamp(56px, 7.6vh, 76px);
     padding: 0;
     border-radius: 3px;
     text-align: center;
     vertical-align: middle;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     -webkit-user-select: none;
     user-select: none;
@@ -47,10 +68,10 @@
 .pos-grid td button {
     width: 100%;
     height: 100%;
-    padding: 4px;
+    padding: 3px;
     color: inherit;
     font-family: inherit;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     display: flex;
     flex-direction: column;
@@ -68,8 +89,9 @@
 }
 
 .pos-img-btn {
-    width: 80px;
-    height: 80px;
+    width: 100%;
+    height: clamp(52px, 7.2vh, 72px);
+    object-fit: contain;
     display: block;
     cursor: pointer;
 }
@@ -79,8 +101,8 @@
 }
 
 .btn-icon-wrap img {
-    width: 76px;
-    height: 76px;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
     pointer-events: none;
 }

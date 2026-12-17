@@ -109,7 +109,11 @@ NP6.ui.renderOrder = function () {
             line.grills.forEach(function (g) {
                 const sub = document.createElement("div");
                 sub.className = "order-line-sub";
-                sub.textContent = g;
+                if (typeof g === "string") {
+                    sub.textContent = g;
+                } else {
+                    sub.textContent = g.label + (g.cost > 0 ? " (+$" + g.cost.toFixed(2) + ")" : "");
+                }
                 row.appendChild(sub);
             });
         }
@@ -121,8 +125,17 @@ NP6.ui.renderOrder = function () {
         countEl.textContent = s.itemsInOrder + (s.itemsInOrder === 1 ? " item" : " items");
     }
 
+    const typeLabel = s.orderType ? " (" + s.orderType + ")" : "";
+    let tenderHtml = "";
+    if (s.amountTendered > 0) {
+        const rem = Math.max(0, s.orderTotal - s.amountTendered);
+        tenderHtml = "<br>Tendered: $" + s.amountTendered.toFixed(2) +
+            (rem > 0 ? "<br><b>Remaining: $" + rem.toFixed(2) + "</b>" : "");
+    }
+
     totalSpace.innerHTML =
-        '<b title="Normally this would only display after order has been totalled.">Total Out</b>  $' +
+        '<b title="Normally this would only display after order has been totalled.">Total Out' + typeLabel + "</b>  $" +
         s.orderTotal.toFixed(2) +
+        tenderHtml +
         "<br><b>   *** END OF ORDER ***</b>";
 };

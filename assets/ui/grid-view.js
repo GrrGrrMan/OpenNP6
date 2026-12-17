@@ -4,7 +4,7 @@ NP6.ui = NP6.ui || {};
 NP6.ui.switchScreen = function (screenId, fallbackLabel) {
     const screen = NP6.data.screens && NP6.data.screens[screenId];
     if (!screen) {
-        NP6.ui.showStatus((fallbackLabel || screenId) + " — coming in Phase 2/3!");
+        NP6.ui.showStatus((fallbackLabel || screenId) + " — not available");
         return;
     }
     NP6.state.activeScreen = screenId;
@@ -16,12 +16,23 @@ NP6.ui.runAction = function (actionName, arg, buttonEl) {
         window.location.reload();
         return;
     }
+    if (actionName === "openSideChoice") {
+        const line = NP6.core.getSelectedLine();
+        if (!line || !line.isMeal) {
+            NP6.ui.showStatus("Select a Meal first to change its side, or browse sides");
+        }
+        if (NP6.state.activeScreen !== "sideChoice") {
+            NP6.state.previousScreen = NP6.state.activeScreen;
+        }
+        NP6.ui.switchScreen("sideChoice", "Side Choice Menu");
+        return;
+    }
     if (actionName === "comingInPhase") {
-        NP6.ui.showStatus((arg || "Feature") + " — coming in Phase 2/3!");
+        NP6.ui.showStatus((arg || "Feature") + " — reserved for future expansion");
         return;
     }
     if (typeof NP6.actions[actionName] === "function") {
-        NP6.actions[actionName](buttonEl);
+        NP6.actions[actionName](arg !== undefined ? arg : buttonEl, buttonEl);
     }
 };
 
@@ -38,18 +49,6 @@ NP6.ui.buildCell = function (cell) {
         h1.className = "screen-title";
         h1.textContent = cell.label;
         td.appendChild(h1);
-        return td;
-    }
-
-    if (cell.type === "note") {
-        const p = document.createElement("p");
-        p.className = "note-hint";
-        p.title = cell.title || "";
-        const b = document.createElement("b");
-        b.textContent = "<-- NOTE";
-        p.appendChild(b);
-        p.appendChild(document.createTextNode(" (Hover)"));
-        td.appendChild(p);
         return td;
     }
 
@@ -90,6 +89,10 @@ NP6.ui.buildCell = function (cell) {
         if (cell.mealPrice !== undefined) btn.dataset.mealPrice = Number(cell.mealPrice).toFixed(2);
         if (cell.sizable) btn.dataset.sizable = "true";
         if (cell.isDrink) btn.dataset.drink = "true";
+        if (cell.isSide) btn.dataset.isSide = "true";
+        if (cell.forceMeal) btn.dataset.forceMeal = "true";
+        if (cell.defaultSide) btn.dataset.defaultSide = cell.defaultSide;
+        if (cell.defaultSize) btn.dataset.defaultSize = cell.defaultSize;
 
         if (cell.img) {
             btn.className = "btn-icon-wrap";
@@ -105,6 +108,45 @@ NP6.ui.buildCell = function (cell) {
             NP6.ui.appendMultilineLabel(btn, cell.label || cell.name);
             btn.onclick = function () {
                 NP6.actions.addItemToOrder(btn);
+            };
+        }
+        td.appendChild(btn);
+        return td;
+    }
+
+    if (cell.type === "grillMode") {
+        if (NP6.state.grillMode === cell.mode) {
+            td.classList.add("active-grill-mode");
+        }
+        btn.className = "btn-icon-wrap";
+        const img = document.createElement("img");
+        img.src = cell.img;
+        img.alt = cell.alt || cell.mode;
+        btn.appendChild(img);
+        btn.onclick = function () {
+            changeImage(img);
+            NP6.actions.setGrillMode(cell.mode);
+        };
+        td.appendChild(btn);
+        return td;
+    }
+
+    if (cell.type === "grillItem") {
+        if (cell.img) {
+            btn.className = "btn-icon-wrap";
+            btn.title = cell.name + (cell.extraPrice ? " (Extra +$" + cell.extraPrice.toFixed(2) + ")" : "");
+            const img = document.createElement("img");
+            img.src = cell.img;
+            img.alt = cell.name;
+            btn.appendChild(img);
+            btn.onclick = function () {
+                changeImage(img);
+                NP6.actions.applyGrillIngredient(cell);
+            };
+        } else {
+            NP6.ui.appendMultilineLabel(btn, cell.label || cell.name);
+            btn.onclick = function () {
+                NP6.actions.applyGrillIngredient(cell);
             };
         }
         td.appendChild(btn);
@@ -140,10 +182,22 @@ NP6.ui.buildCell = function (cell) {
         if (cell.id === "showPricesBtn" && NP6.state.showPricesEnabled) {
             td.classList.add("active-toggle");
         }
-        NP6.ui.appendMultilineLabel(btn, cell.label);
-        btn.onclick = function () {
-            NP6.ui.runAction(cell.action, cell.arg, btn);
-        };
+        if (cell.img) {
+            btn.className = "btn-icon-wrap";
+            const img = document.createElement("img");
+            img.src = cell.img;
+            img.alt = cell.alt || "";
+            btn.appendChild(img);
+            btn.onclick = function () {
+                if (cell.flash) changeImage(img);
+                NP6.ui.runAction(cell.action, cell.arg, btn);
+            };
+        } else {
+            NP6.ui.appendMultilineLabel(btn, cell.label);
+            btn.onclick = function () {
+                NP6.ui.runAction(cell.action, cell.arg, btn);
+            };
+        }
         td.appendChild(btn);
         return td;
     }
@@ -167,12 +221,10 @@ NP6.ui.renderGrid = function () {
     const screen = NP6.data.screens[NP6.state.activeScreen] || NP6.data.screens.lunch;
     const rows = [];
 
-    // Rows 1-2: Top shared chrome
     chrome.topRows.forEach(function (row) {
         rows.push(row);
     });
 
-    // Row 3: Screen title + Category tabs + Right rail row3
     const row3 = [];
     if (screen.id === "lunch") {
         row3.push({ type: "title", label: screen.titleLeft || "Lunch" });
@@ -185,7 +237,6 @@ NP6.ui.renderGrid = function () {
     chrome.rightRail.row3.forEach(function (cell) { row3.push(cell); });
     rows.push(row3);
 
-    // Rows 4-6: Center screen rows + Right rail
     const railKeys = ["row4", "row5", "row6"];
     for (let r = 0; r < 3; r++) {
         const center = (screen.centerRows && screen.centerRows[r]) ? screen.centerRows[r] : [];
@@ -198,7 +249,6 @@ NP6.ui.renderGrid = function () {
         rows.push(combined);
     }
 
-    // Rows 7-9: Bottom shared chrome (or full-screen override for Grill / Cash in Phase 3)
     const bottom = screen.bottomOverride || chrome.bottomRows;
     bottom.forEach(function (row) {
         rows.push(row);

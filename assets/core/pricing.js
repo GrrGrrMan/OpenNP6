@@ -20,6 +20,8 @@ NP6.pricing = {
     getLineUnitPrice: function (line) {
         if (line.isPromo) return 0;
 
+        const grillExtra = line.grillExtraCost || 0;
+
         if (line.isMeal && line.mealBasePrice !== null) {
             const mealDelta = this.MEAL_SIZE_DELTAS[line.size] || 0;
             let drinkUpcharge = 0;
@@ -28,14 +30,14 @@ NP6.pricing = {
                 const diff = (this.SIZE_DELTAS[line.drinkSize] || 0) - (this.SIZE_DELTAS[line.size] || 0);
                 if (diff > 0) drinkUpcharge = diff;
             }
-            return Math.max(1.00, line.mealBasePrice + mealDelta + drinkUpcharge);
+            return Math.max(1.00, line.mealBasePrice + mealDelta + drinkUpcharge + grillExtra);
         }
 
         let unit = line.basePrice;
         if (line.sizable && line.size && this.SIZE_DELTAS.hasOwnProperty(line.size)) {
             unit = Math.max(0.50, unit + this.SIZE_DELTAS[line.size]);
         }
-        return unit;
+        return unit + grillExtra;
     },
 
     getDisplayedButtonPrice: function (btn, pendingSize) {

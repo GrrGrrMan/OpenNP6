@@ -16,6 +16,7 @@
     <script defer src="assets/core/pricing.js"></script>
     <script defer src="assets/core/clock.js"></script>
     <script defer src="assets/core/order-actions.js"></script>
+    <script defer src="assets/core/drill.js"></script>
     <script defer src="assets/ui/button-flash.js"></script>
     <script defer src="assets/ui/modals.js"></script>
     <script defer src="assets/ui/receipt-view.js"></script>
@@ -42,13 +43,27 @@
 
     <div class="workSpace">
         <div class="workspace-tip">
-            <span>Tip: Hover over any button for info. Hold a Size before tapping a burger to ring a Meal, or use Make Meal.</span>
-            <span id="statusBanner" class="status-banner"></span>
+            <span id="statusBanner" class="status-banner">Hover buttons for info • Hold Size before burger = Meal</span>
+            <div class="test-toolbar">
+                <button id="drillToggleBtn" class="test-pill" onclick="NP6.drill.toggle()">Practice Drill</button>
+                <button class="test-pill" onclick="NP6.actions.wipeOrder()">TEST_Wipe Order</button>
+                <button class="test-pill" onclick="NP6.actions.clearNum()">TEST_Clear Num</button>
+                <button class="test-pill" onclick="window.location.reload()">TEST_Restart</button>
+            </div>
+        </div>
+
+        <div id="drillBar" class="drill-bar hidden">
+            <span id="drillPromptText" class="drill-prompt-text"></span>
+            <div class="drill-controls">
+                <span id="drillStats" class="drill-stats"></span>
+                <button class="test-pill" onclick="NP6.drill.checkNow()">Check</button>
+                <button class="test-pill" onclick="NP6.drill.nextPrompt()">Skip</button>
+            </div>
         </div>
 
         <table class="pos-grid">
             <colgroup>
-                <col span="13" style="width: 80px;">
+                <col span="10">
             </colgroup>
             <thead>
                 <tr>
@@ -66,9 +81,6 @@
                             <button id="sizeBadge" class="size-badge" onclick="clearPendingSize()" title="Held size modifier (click to clear)"></button>
                         </div>
                     </td>
-                    <td></td>
-                    <td></td>
-                    <td><b>Testing Buttons:</b></td>
                 </tr>
             </thead>
             <tbody id="posGridBody"></tbody>
@@ -86,6 +98,19 @@
                     <button class="modal-btn" onclick="cancelManagerAuth()">Cancel</button>
                     <button class="modal-btn modal-btn-warn" onclick="approveManagerAuth()">Training Swipe</button>
                     <button class="modal-btn modal-btn-primary" onclick="submitManagerPin()">Enter PIN</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="orderCompleteModal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-header modal-header-success">ORDER COMPLETE</div>
+            <div class="modal-body">
+                <div id="orderCompleteSummary" class="tender-summary"></div>
+                <div id="drillResult" class="drill-result hidden"></div>
+                <div class="modal-actions">
+                    <button class="modal-btn modal-btn-primary" onclick="NP6.ui.closeOrderCompleteAndNext()">Next Order</button>
                 </div>
             </div>
         </div>
