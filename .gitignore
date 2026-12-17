@@ -1,2 +1,13 @@
+# Local context tooling
 collect_context.py
 treeview.py
+.contextignore
+tree.txt
+resources_list.txt
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+__pycache__/
