@@ -1,0 +1,176 @@
+/* POS Grid Workspace */
+.workSpace {
+    flex: 1;
+    height: 100vh;
+    padding: 6px 10px;
+    overflow: auto;
+    background-image: url('../../resources/POS_Images/BckGround01.png');
+    background-size: cover;
+}
+
+.workspace-tip {
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: #111;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1100px;
+}
+
+.status-banner {
+    font-size: 12px;
+    font-weight: 700;
+    color: #00008b;
+    min-height: 16px;
+}
+
+.pos-grid {
+    border-collapse: separate;
+    border-spacing: 5px;
+    table-layout: fixed;
+}
+
+.pos-grid td {
+    width: 80px;
+    height: 80px;
+    padding: 0;
+    border-radius: 3px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: 12px;
+    font-weight: 700;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.pos-grid td button {
+    width: 100%;
+    height: 100%;
+    padding: 4px;
+    color: inherit;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 2px;
+    position: relative;
+}
+
+.pos-grid td button:active,
+.pos-grid td img.pos-img-btn:active {
+    filter: brightness(0.82);
+    transform: translateY(1px);
+}
+
+.pos-img-btn {
+    width: 80px;
+    height: 80px;
+    display: block;
+    cursor: pointer;
+}
+
+.btn-icon-wrap {
+    padding: 0 !important;
+}
+
+.btn-icon-wrap img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.btn-price {
+    display: none;
+    font-size: 10px;
+    font-weight: 700;
+    background-color: rgba(0, 0, 0, 0.72);
+    color: #fff;
+    padding: 1px 4px;
+    border-radius: 2px;
+}
+
+body.show-prices .btn-price {
+    display: inline-block;
+}
+
+.screen-title {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.1;
+}
+
+/* Button Category Colors */
+.btn-number {
+    background-color: #fff;
+    color: #000;
+}
+
+.btn-menu {
+    background-color: darkblue;
+    color: #fff;
+}
+
+.btn-menu.active-tab {
+    outline: 3px solid #ffeb3b;
+    outline-offset: -3px;
+}
+
+.btn-item,
+.btn-bundle,
+.btn-side {
+    background-color: red;
+    color: #fff;
+}
+
+.btn-size {
+    background-color: goldenrod;
+    color: #000;
+}
+
+.btn-size.active-size button {
+    outline: 3px solid #fff;
+    outline-offset: -3px;
+    box-shadow: inset 0 0 0 2px #000;
+}
+
+.btn-drink {
+    background-color: blue;
+    color: #fff;
+}
+
+.btn-drink-lsm {
+    background-color: purple;
+    color: #fff;
+}
+
+.btn-submenu {
+    background-color: aqua;
+    color: #000;
+}
+
+.btn-cash {
+    background-color: lightgreen;
+    color: #000;
+}
+
+.btn-option {
+    background-color: lightgray;
+    color: #000;
+}
+
+.btn-option.active-toggle {
+    background-color: #444;
+    color: #fff;
+}
+
+.note-hint {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 400;
+}

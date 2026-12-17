@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+}
+
+body.tool {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    background-image: url('../../resources/POS_Images/BckGround01.png');
+    background-size: cover;
+}
+
+/* Landing & Disclaimer Header */
+.site-header {
+    border-bottom: 1px solid #ccc;
+    padding: .5em 1em;
+    display: flex;
+    justify-content: space-between;
+}
+
+.site-identity h1 {
+    font-size: 1.5em;
+    margin: .6em 0;
+    display: inline-block;
+}
+
+.site-navigation ul,
+.site-navigation li {
+    margin: 0;
+    padding: 0;
+}
+
+.site-navigation li {
+    display: inline-block;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 1.4em 1em 1em 1em;
+}
+
+.site-navigation li a {
+    text-decoration: none;
+    color: #000;
+}
+
+button {
+    background-color: transparent;
+    background-repeat: no-repeat;
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    outline: none;
+}
+
+/* Left Order Receipt Column */
+.leftColumn {
+    width: 290px;
+    min-width: 290px;
+    background-color: rgb(221, 221, 221);
+    height: 100vh;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid #999;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+}
+
+.orderSpace {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.order-header {
+    font-weight: 700;
+    border-bottom: 1px dashed #666;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+}
+
+#itemSpace {
+    flex: 1;
+    overflow-y: auto;
+    margin: 0;
+}
+
+.order-empty {
+    color: #666;
+    font-style: italic;
+    padding: 6px 2px;
+}
+
+.order-line {
+    padding: 5px 6px;
+    border-radius: 2px;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px dotted #bbb;
+}
+
+.order-line:hover {
+    background-color: rgba(0, 0, 139, 0.08);
+}
+
+.order-line.selected {
+    background-color: #00008b;
+    color: #fff;
+}
+
+.order-line-main {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-weight: 700;
+}
+
+.order-line-sub {
+    font-size: 11px;
+    padding-left: 14px;
+    margin-top: 2px;
+    opacity: 0.95;
+}
+
+.open-choice {
+    color: #b00020;
+    font-weight: 700;
+}
+
+.order-line.selected .open-choice {
+    color: #ffeb3b;
+}
+
+.promo-tag {
+    color: #ffd700;
+    font-weight: 700;
+}
+
+.order-line:not(.selected) .promo-tag {
+    color: #b00020;
+}
+
+#totalSpace {
+    border-top: 2px solid #444;
+    padding-top: 8px;
+    margin: 8px 0 0 0;
+    min-height: 44px;
+}
+
+/* Status / Info Bar */
+.info-panel {
+    background-color: rgb(221, 221, 221);
+    color: #000;
+    height: auto !important;
+    padding: 6px 10px !important;
+    text-align: left !important;
+}
+
+.info-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.success-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #b7ff4a;
+    background-color: #666;
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-weight: 700;
+}
+
+.qty-badge,
+.size-badge,
+.void-badge {
+    display: inline-flex !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 28px;
+    padding: 2px 6px !important;
+    background-color: #fff;
+    border: 1px solid #888;
+    border-radius: 2px;
+    font-weight: 700;
+    font-size: 12px !important;
+}
+
+.qty-badge:empty,
+.size-badge:empty {
+    display: none !important;
+}
+
+.size-badge {
+    background-color: goldenrod;
+    border-color: #8a6400;
+    color: #000;
+}
+
+.void-badge {
+    background-color: #eee;
+    color: #333;
+}
+
+.void-badge.limit-hit {
+    background-color: #b00020;
+    border-color: #700014;
+    color: #fff;
+}
