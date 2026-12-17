@@ -1,4 +1,4 @@
-# OpenNP6
+# [WIP] OpenNP6
 
 OpenNP6 is an open-source, browser-based training simulator for McDonald's NewPOS 6 (NP6), focused on the **New Zealand** register layout and crew order-taking workflow.
 
