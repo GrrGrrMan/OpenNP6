@@ -24,7 +24,7 @@ NP6.actions = {
             s.pendingSize = sizeName;
             NP6.ui.updateSizeBadge();
             NP6.ui.refreshPriceLabels();
-            NP6.ui.showStatus("Size held: " + sizeName + " — tap next item or meal");
+            NP6.ui.showStatus("Size held: " + sizeName + " :  tap next item or meal");
         }
     },
 
@@ -200,7 +200,7 @@ NP6.actions = {
         line.drinkSize = null;
 
         NP6.ui.renderOrder();
-        NP6.ui.showStatus("Removed meal — reverted to " + line.name);
+        NP6.ui.showStatus("Removed meal :  reverted to " + line.name);
     },
 
     voidLine: function () {
@@ -440,7 +440,7 @@ NP6.actions = {
         this.clearPendingSize();
         NP6.ui.renderOrder();
         NP6.ui.switchScreen("tender", "Tender");
-        NP6.ui.showStatus(orderType + " Total — select Cash or EFTPOS (numpad = cents)");
+        NP6.ui.showStatus(orderType + " Total :  select Cash or EFTPOS (numpad = cents)");
     },
 
     modifyOrder: function () {
@@ -485,7 +485,7 @@ NP6.actions = {
             NP6.ui.showOrderCompleteModal("Cash", s.amountTendered, change);
         } else {
             const rem = s.orderTotal - s.amountTendered;
-            NP6.ui.showStatus("Tendered $" + s.amountTendered.toFixed(2) + " — Remaining $" + rem.toFixed(2));
+            NP6.ui.showStatus("Tendered $" + s.amountTendered.toFixed(2) + " :  Remaining $" + rem.toFixed(2));
         }
     },
 

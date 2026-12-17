@@ -5,7 +5,7 @@ OpenNP6 is an open-source, browser-based training simulator for McDonald's NewPO
 Originally created by CJ Sandall (`ItsHammy/OpenNP6`, `cjs.nz`), and expanded in this fork with modular data-driven screens, authentic NZ POS mechanics, Grill/Tender workflows, and a Practice Drill mode.
 
 ## Quick Start
-No build step or server required—open `index.html` or `tool.html` directly in any modern browser (or serve locally with `python -m http.server 8000`).
+No build step or server required: open `index.html` or `tool.html` directly in any modern browser (or serve locally with `python -m http.server 8000`).
 
 ## Implemented Features
 * **NZ Category & Sub-Menu Screens:** `Lunch`, `Breakfast`, `Chicken`, `McCafé`, `Drinks`, `Desserts`, `Condiments`, `Local Store Menu`, `Happy Meal`, `Dinner Box`, `Wraps & Salads`, `Hunger Buster`, `Gourmet Menu`, `Frozen Drinks`, `McFloats`, `Shakes`, `Trials`, `McDelivery Deals`, and `Side Choice`.

@@ -83,7 +83,7 @@ NP6.ui.showOrderCompleteModal = function (methodLabel, tendered, changeDue) {
         } else if (result.passed) {
             drillEl.className = "drill-result drill-pass";
             drillEl.innerHTML = "<b>DRILL PASSED!</b> (" + result.seconds + "s" +
-                (result.underTarget ? " — Under 30s target!" : " — Try for under 30s") + ")";
+                (result.underTarget ? " :  Under 30s target!" : " :  Try for under 30s") + ")";
         } else {
             drillEl.className = "drill-result drill-fail";
             drillEl.innerHTML = "<b>DRILL NEEDS FIX:</b><br>" + result.issues.join("<br>");

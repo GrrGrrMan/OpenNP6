@@ -9,14 +9,14 @@ NP6.drill = {
 
     prompts: [
         {
-            text: "Can I get a Large Big Mac Meal with L&P, no pickles — Eat In please.",
+            text: "Can I get a Large Big Mac Meal with L&P, no pickles :  Eat In please.",
             orderType: "EAT IN",
             expected: [
                 { name: "Big Mac", qty: 1, isMeal: true, size: "Large", side: "Fries", drink: "L&P", grills: ["NO Pickles"] }
             ]
         },
         {
-            text: "2 Cheeseburgers with no onion, plus a Small Fries — Take Out.",
+            text: "2 Cheeseburgers with no onion, plus a Small Fries :  Take Out.",
             orderType: "TAKE OUT",
             expected: [
                 { name: "Cheeseburger", qty: 2, isMeal: false, grills: ["NO Reh Onion"] },
@@ -24,21 +24,21 @@ NP6.drill = {
             ]
         },
         {
-            text: "Large Big Brekkie Burger Meal with a Flat White — Take Out.",
+            text: "Large Big Brekkie Burger Meal with a Flat White :  Take Out.",
             orderType: "TAKE OUT",
             expected: [
                 { name: "Big Brekkie Burger", qty: 1, isMeal: true, size: "Large", side: "Hash Brown", drink: "Flat White" }
             ]
         },
         {
-            text: "Medium Quarter Pounder Meal with Coke No Sugar, extra cheese — Eat In.",
+            text: "Medium Quarter Pounder Meal with Coke No Sugar, extra cheese :  Eat In.",
             orderType: "EAT IN",
             expected: [
                 { name: "Quarter Pounder", qty: 1, isMeal: true, size: "Medium", side: "Fries", drink: "Coke No Sugar", grills: ["EXTRA Cheese"] }
             ]
         },
         {
-            text: "6pc McNuggets, a BBQ Sauce, and a Medium Frozen Coke — Take Out.",
+            text: "6pc McNuggets, a BBQ Sauce, and a Medium Frozen Coke :  Take Out.",
             orderType: "TAKE OUT",
             expected: [
                 { name: "6pc McNuggets", qty: 1, isMeal: false },
@@ -47,21 +47,21 @@ NP6.drill = {
             ]
         },
         {
-            text: "Cheeseburger Happy Meal with Apple Slices and Water — Eat In.",
+            text: "Cheeseburger Happy Meal with Apple Slices and Water :  Eat In.",
             orderType: "EAT IN",
             expected: [
                 { name: "Cheeseburger Happy Meal", qty: 1, isMeal: true, size: "Mini", side: "Apple Slices", drink: "Water" }
             ]
         },
         {
-            text: "Medium KiwiBurger Meal with Sprite, swap fries to a Garden Salad — Eat In.",
+            text: "Medium KiwiBurger Meal with Sprite, swap fries to a Garden Salad :  Eat In.",
             orderType: "EAT IN",
             expected: [
                 { name: "KiwiBurger", qty: 1, isMeal: true, size: "Medium", side: "Garden Salad", drink: "Sprite" }
             ]
         },
         {
-            text: "Large Bacon & Egg McMuffin Meal with Orange Juice — Take Out.",
+            text: "Large Bacon & Egg McMuffin Meal with Orange Juice :  Take Out.",
             orderType: "TAKE OUT",
             expected: [
                 { name: "Bacon & Egg McMuffin", qty: 1, isMeal: true, size: "Large", side: "Hash Brown", drink: "Orange Juice" }
@@ -80,7 +80,7 @@ NP6.drill = {
         if (this.active) {
             this.renderPrompt();
             NP6.actions.wipeOrder();
-            NP6.ui.showStatus("Practice Drill ON — ring the customer order and total it!");
+            NP6.ui.showStatus("Practice Drill ON :  ring the customer order and total it!");
         } else {
             NP6.ui.showStatus("Practice Drill OFF");
         }

@@ -4,7 +4,7 @@ NP6.ui = NP6.ui || {};
 NP6.ui.switchScreen = function (screenId, fallbackLabel) {
     const screen = NP6.data.screens && NP6.data.screens[screenId];
     if (!screen) {
-        NP6.ui.showStatus((fallbackLabel || screenId) + " — not available");
+        NP6.ui.showStatus((fallbackLabel || screenId) + " :  not available");
         return;
     }
     NP6.state.activeScreen = screenId;
@@ -28,7 +28,7 @@ NP6.ui.runAction = function (actionName, arg, buttonEl) {
         return;
     }
     if (actionName === "comingInPhase") {
-        NP6.ui.showStatus((arg || "Feature") + " — reserved for future expansion");
+        NP6.ui.showStatus((arg || "Feature") + " :  reserved for future expansion");
         return;
     }
     if (typeof NP6.actions[actionName] === "function") {
